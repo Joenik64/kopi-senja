@@ -1,0 +1,32 @@
+// Menu mobile
+const toggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => navLinks.classList.remove('open'))
+);
+
+// Filter menu
+const tabs = document.querySelectorAll('.tab');
+const cards = document.querySelectorAll('#menuGrid .card');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    cards.forEach(card => {
+      card.classList.toggle('hidden', filter !== 'semua' && card.dataset.cat !== filter);
+    });
+  });
+});
+
+// Form -> WhatsApp
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const text = `Halo Kopi Senja, saya ${data.get('nama')}. ${data.get('pesan')}`;
+  window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(text)}`, '_blank');
+});
+
+// Tahun footer
+document.getElementById('year').textContent = new Date().getFullYear();
